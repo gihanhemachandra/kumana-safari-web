@@ -2,6 +2,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const WA_NUMBER = '94716716802';
 
+
+    // WhatsApp conversion tracking (fires only if GA4/GTM or Plausible is added)
+    document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
+        link.addEventListener('click', () => {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: 'whatsapp_click', link_url: link.href });
+            if (typeof window.plausible === 'function') window.plausible('WhatsApp Click');
+        });
+    });
+
     // Navbar & scroll state
     const navbar = document.querySelector('.navbar');
     const backToTopBtn = document.getElementById('backToTop');
@@ -233,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const title = c.querySelector('.gallery-card-meta h3')?.textContent || '';
                 const loc = c.querySelector('.gallery-card-meta p')?.textContent || '';
                 return {
-                    src: img ? img.getAttribute('src') : '',
+                    src: img ? (img.getAttribute('data-full') || img.getAttribute('src')) : '',
                     title: title.trim(),
                     location: loc.trim()
                 };
