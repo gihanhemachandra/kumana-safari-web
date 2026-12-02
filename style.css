@@ -2974,4 +2974,5 @@ input[type="number"]::-webkit-inner-spin-button {
 .info-table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; background: var(--white); }
 .info-table th, .info-table td { border: 1px solid #e5e0d5; padding: 12px 14px; text-align: left; vertical-align: top; line-height: 1.6; }
 .info-table th { background: var(--primary); color: var(--white); }
-.detail-link { display: inline-block; margin-top: 10px; font-weight: 600; color: var(--primary-light); }
+.detail-link { display: inline-block; margin-top: 10px; font-weight: 600; color: var(--secondary); text-underline-offset: 3px; }
+.detail-link:hover, .detail-link:focus-visible { color: var(--accent); }
