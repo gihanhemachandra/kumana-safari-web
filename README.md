@@ -1,203 +1,100 @@
-# 🦁 Kumana Safari Sri Lanka — Wings & Roars
+# Kumana Wings & Roars — gokumana.com
 
-[![Website](https://img.shields.io/badge/Website-gokumana.com-2ea44f?style=for-the-badge&logo=google-chrome&logoColor=white)](https://gokumana.com)
-[![Status](https://img.shields.io/badge/Status-Live-success?style=for-the-badge)](#)
-[![License](https://img.shields.io/badge/License-Proprietary-blue?style=for-the-badge)](#)
+Static website for Kumana Wings & Roars, a safari operator running private jeep safaris in Kumana National Park (Yala East), Sri Lanka, from Arugam Bay and Panama.
 
-Official website for **Kumana Wings & Roars**, premier private safari tour operators located at Okanda Gate, Kumana National Park (Yala East), Sri Lanka. Offering specialized leopard tracking, bird watching at Kumana Villu, and private 4x4 jeep safaris departing directly from Arugam Bay, Panama, and Pottuvil.
+Live site: https://gokumana.com
 
----
+No framework, no build step, no backend. Bookings are enquiries sent to WhatsApp.
 
-## 📋 Table of Contents
+## Pages
 
-- [Overview](#overview)
-- [Key Features](#key-features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [SEO, Performance & Security](#seo-performance--security)
-- [Getting Started (Local Development)](#getting-started-local-development)
-- [Deployment](#deployment)
-- [Customization Guide](#customization-guide)
-- [Contact & Support](#contact--support)
+| Page | File | Contents |
+| --- | --- | --- |
+| Home | `index.html` | Safari packages, gallery, fleet, FAQ, booking form, map |
+| Half-day safari | `half-day-kumana-safari.html` | 4–5 hour safari details |
+| Full-day safari | `full-day-kumana-safari.html` | 10–12 hour safari details |
+| Bird watching | `kumana-bird-watching.html` | Bird-watching safari details |
+| Safari cost | `kumana-safari-cost.html` | Per-jeep pricing and what is / is not included |
+| Best time to visit | `best-time-to-visit-kumana.html` | Month-by-month guide |
+| Cancellation policy | `cancellation-policy.html` | Cancellation and rescheduling terms |
+| Terms | `terms.html` | Terms of use |
+| Privacy policy | `privacy-policy.html` | Privacy policy |
+| 404 | `404.html` | Not-found page |
 
----
+## How booking works
 
-## 🌿 Overview
+1. The visitor fills in the booking form on the homepage (date, guests, safari type, pickup location, notes).
+2. `script.js` validates the date and builds a pre-filled message.
+3. The message opens in WhatsApp to +94 71 671 6802.
+4. The operator confirms availability and price in the chat. Nothing is confirmed by the website itself.
 
-**Kumana National Park** (historically known as *Yala East*) is renowned for its tranquil environment, thriving Sri Lankan leopard population, sloth bears, wild elephants, and world-famous wetland avifauna at Kumana Villu.
+There is no database, no account system, and no online payment.
 
-This website is a modern, high-converting, mobile-first static web application engineered to drive safari inquiries directly to the team via instant WhatsApp messaging and direct calling.
+## Tech
 
----
+- HTML5, CSS3, vanilla JavaScript (ES6). No dependencies, no `npm install`.
+- Fonts: Playfair Display and Outfit, from Google Fonts.
+- Images: WebP with JPEG fallback, responsive `srcset`, in `assets/images/`.
+- Hosting: GitHub Pages, from the `main` branch (root).
+- Domain: `gokumana.com`, set in the `CNAME` file.
 
-## ✨ Key Features
-
-- **Hero & Trust Badges**: Compelling headline and reassurance points (100% private 4x4, certified naturalist guides, door-to-door hotel transfers). No review rating is claimed — the business is collecting its first reviews.
-- **Interactive Safari Packages**:
-  - **Half Day Safari (~4–5 hrs)**: Exploration of Kumana Villu swamp for bird watching and diverse wildlife.
-  - **Full Day Safari (Dawn to Dusk / ~10–12 hrs)**: Deep wilderness tracking for leopards, elephants, and bears with packed breakfast and traditional Sri Lankan lunch.
-- **Dynamic WhatsApp Booking Widget**:
-  - Automatically restricts past dates.
-  - Pre-fills customizable options (Date, Guests including 1–7 and 8+ group tours, Tour type, Hotel pickup area).
-  - Interactive click suggestions and live typing feature for custom booking requests and special notes.
-  - Encodes the user's booking choices and typed request notes into a structured WhatsApp message sent directly to reservations.
-- **Filterable Wildlife Gallery & Lightbox**:
-  - Category filters: Birds, Mammals, Landscape, Safari Jeeps.
-  - Smooth fade and transition animations.
-  - Fully keyboard-accessible Lightbox viewer with Next/Previous navigation and counter (`Esc`, `ArrowLeft`, `ArrowRight`).
-- **Interactive FAQ Accordion**:
-  - Answers to the most common guest questions (clothing, best seasons, child suitability, comparisons with Yala).
-  - W3C ARIA compliant (`aria-expanded`, dynamic `max-height` transitions).
-- **Mobile-Optimized Conversions**:
-  - Floating WhatsApp action button.
-  - Persistent sticky mobile CTA bar that smoothly appears when scrolling past the hero section.
-  - Responsive hamburger drawer navigation with keyboard navigation.
-
----
-
-## 🛠 Tech Stack
-
-Built without unnecessary framework bloat for fast load times (no Lighthouse score is claimed here — scores must be measured live, not asserted):
-
-- **HTML5**: Semantic tags, schema.org JSON-LD microdata, Open Graph & Twitter cards, accessibility tags.
-- **Vanilla CSS3**:
-  - CSS Custom Properties (Theme tokens: Forest Greens `#1A3626`, Ochre `#C27803`, Sand `#FAF8F5`).
-  - Fluid typography (`clamp()`) and responsive grid/flexbox layouts.
-  - Hardware-accelerated transitions and subtle micro-animations.
-- **Vanilla JavaScript (ES6+)**:
-  - Zero third-party runtime dependencies.
-  - Intersection Observer / scroll-triggered reveal animations.
-  - Modal lightbox state management with keyboard navigation.
-  - Dynamic WhatsApp URL generator and form formatting.
-- **Assets**:
-  - Modern image delivery using `<picture>` with responsive WebP and JPEG fallbacks.
-  - Google Fonts: *Playfair Display* (luxury editorial serif) & *Outfit* (clean modern geometric sans).
-
----
-
-## 📂 Project Structure
+## Repository structure
 
 ```text
-Kumana-Safari-main/
-├── assets/
-│   ├── favicon.svg               # Vector brand favicon
-│   ├── favicon-16x16.png         # Legacy standard 16px favicon
-│   ├── favicon-32x32.png         # Legacy standard 32px favicon
-│   ├── apple-touch-icon.png      # iOS home-screen icon (180x180)
-│   ├── icon-192.png              # PWA manifest web icon (192x192)
-│   ├── icon-512.png              # PWA manifest web icon (512x512)
-│   └── images/
-│       ├── hero.webp / .png      # Main hero visual (responsive sizes: 400w, 800w, 1200w)
-│       ├── leopard.webp / .png   # Full-day safari & wildlife imagery
-│       ├── birds.webp / .png     # Half-day & bird watching imagery
-│       ├── landscape.webp / .png # Park wetlands and scenic photography
-│       ├── vehicle*.webp / .jpg  # Fleet photos (modified 4x4 safari jeeps)
-│       └── real/                 # Authentic guest and review photos
-├── index.html                    # Main landing page with full structured data & markup
-├── style.css                     # Primary stylesheet containing complete design system
-├── script.js                     # Core application logic, gallery lightbox, booking form
-├── site.webmanifest              # Progressive Web App manifest
-├── sitemap.xml                   # XML sitemap for search engines
-├── robots.txt                    # Search crawler instructions
-├── CNAME                         # Custom domain mapping (gokumana.com)
-├── _headers                      # Security & caching headers (Cloudflare Pages / Netlify)
-├── .htaccess                     # Apache server configuration & gzip/headers
-└── README.md                     # Documentation
+index.html          Homepage
+style.css           All styles
+script.js           Navigation, gallery lightbox, FAQ, booking form
+*.html              Landing and legal pages listed above
+assets/images/      Site images (WebP + JPEG)
+sitemap.xml         9 URLs, matching the pages above except 404
+robots.txt          Crawler rules
+site.webmanifest    PWA manifest
+_headers            Headers/caching config — see Limitations
+.htaccess           Apache config — see Limitations
+404.html            Not-found page
+CNAME               Custom domain
 ```
 
----
+## Run locally
 
-## 🔒 SEO, Performance & Security
-
-### 1. Structured Data (JSON-LD)
-Includes rich schema markup to improve search appearance:
-- `TravelAgency`: Contact details, coordinates, opening hours, pricing tier.
-- `OfferCatalog` & `TouristTrip`: Structured listings for Half Day and Full Day safaris.
-- `FAQPage`: Structured answers matching the visible FAQ section (Google restricts FAQ rich results to government/health sites, so no rich-result display is expected).
-- No `AggregateRating` is included — there are no verified reviews to base one on yet.
-
-### 2. Security Headers
-Both network-level `_headers` and `.htaccess` configure:
-- **Content-Security-Policy (CSP)**: Blocks unauthorized external scripts, framing, and data injections.
-- **HTTP Strict Transport Security (HSTS)**: Forces HTTPS with 1-year max-age and preload.
-- **X-Frame-Options: DENY**: Protects against clickjacking.
-- **X-Content-Type-Options: nosniff**: Prevents MIME-confusion attacks.
-- **Referrer-Policy: strict-origin-when-cross-origin**.
-- **Permissions-Policy**: Disables unnecessary browser APIs (camera, microphone, geolocation, usb).
-
-### 3. Asset Caching
-Static media, stylesheets, and scripts are aggressively cached (`max-age=31536000, immutable`), while `index.html` uses `no-cache, no-store, must-revalidate` to ensure immediate deployment updates.
-
----
-
-## 🚀 Getting Started (Local Development)
-
-Because the project is built with vanilla web technologies, no build step or `npm install` is required.
-
-### Option 1: VS Code Live Server
-1. Open the project folder in VS Code.
-2. Install the **Live Server** extension.
-3. Click **"Go Live"** in the bottom status bar or right-click `index.html` → **"Open with Live Server"**.
-
-### Option 2: Python HTTP Server
-Run from your terminal in the project root:
 ```bash
-# Python 3
-python -m http.server 8000
-```
-Then open `http://localhost:8000` in your browser.
-
-### Option 3: Node.js `npx serve`
-```bash
-npx serve .
+python3 -m http.server 8000
 ```
 
----
+Then open http://localhost:8000
 
-## 🌐 Deployment
+## Deploy
 
-### GitHub Pages
-1. Push this repository to GitHub.
-2. In your repository settings, go to **Pages**.
-3. Under **Build and deployment**, select `Deploy from a branch` and choose `main` / `root`.
-4. Ensure the `CNAME` file contains your custom domain:
-   ```text
-   gokumana.com
-   ```
-5. Configure your DNS provider:
-   - **Apex (`@`)**: Point ALIAS / ANAME or `A` records to GitHub's IPs (`185.199.108.153`, etc.).
-   - **Subdomain (`www`)**: Point `CNAME` to `<your-username>.github.io`.
+Push to `main`. GitHub Pages deploys automatically. Uploading files through the GitHub web interface works the same way.
 
-### Cloudflare Pages / Netlify
-- Drag-and-drop the directory or link to your Git repository.
-- **Build command**: *(leave blank)*
-- **Publish directory**: `.` or `/`
-- The `_headers` file will automatically be applied for security and caching rules.
+## Structured data and SEO
 
-### Apache Web Server
-- The provided `.htaccess` file provides preconfigured gzip compression, rewrite rules, and security headers.
+`index.html` contains one JSON-LD block with: `TravelAgency`, `TouristDestination` (Kumana National Park), `OfferCatalog` / `TouristTrip` (half-day and full-day safaris), and `FAQPage` matching the visible FAQ.
 
----
+Each landing page has its own title, meta description, canonical URL, and FAQ schema.
 
-## ⚙️ Customization Guide
+No review rating is claimed anywhere. There are no verified reviews to base one on yet.
 
-| Item to Change | File | Search For |
-| :--- | :--- | :--- |
-| **WhatsApp Number** | `index.html`, `script.js` | `94716716802` |
-| **Phone Number / Email** | `index.html` | `+94 71 671 6802` / `bookings@gokumana.com` |
-| **Domain Name** | `CNAME`, `index.html`, `sitemap.xml` | `gokumana.com` |
-| **Safari Pricing & Details** | `index.html` | Section `#safaris` (`.safari-card`) |
-| **Gallery Photos** | `index.html`, `assets/images/` | Section `#gallery` (`.gallery-card`) |
-| **Brand Colors / Styles** | `style.css` | `:root` CSS variables at the top of file |
+## Where to change things
 
----
+| Change | Where |
+| --- | --- |
+| Packages and prices | `index.html`, section `#safaris`, and `kumana-safari-cost.html` |
+| Booking WhatsApp number | Search `94716716802` in `index.html` and `script.js` |
+| Phone / email shown on site | Search in `index.html` |
+| Colours and fonts | `:root` variables at the top of `style.css` |
+| Gallery photos | `index.html`, section `#gallery`, and `assets/images/` |
 
-## 📞 Contact & Support
+## Limitations — read before assuming
 
-- **Operator**: Kumana Wings & Roars
-- **Location**: Okanda Gate, Kumana National Park, Panama / Arugam Bay, Sri Lanka
-- **Website**: [gokumana.com](https://gokumana.com)
-- **WhatsApp**: [+94 71 671 6802](https://wa.me/94716716802) / [+94 70 170 3228](https://wa.me/94701703228)
+- **Security and cache headers are not active on the live site.** `_headers` and `.htaccess` are kept in the repo for other hosts, but GitHub Pages ignores both. The live site is served with GitHub Pages' default headers and `Cache-Control: max-age=600`.
+- **No analytics is connected.** `script.js` pushes WhatsApp click events to `dataLayer`, but no GA4 or Tag Manager is loaded, so nothing is recorded.
+- **Cancellation policy rates are placeholders.** The fee table in `cancellation-policy.html` still shows placeholder text instead of real rates. It needs real rates, or the table removed.
+- **No online confirmation or payment.** All bookings are manual, over WhatsApp.
 
----
-*© 2026 Kumana Wings & Roars. All rights reserved.*
+## Contact
+
+- Operator: Kumana Wings & Roars
+- Location: Okanda Gate, Kumana National Park — pickups from Arugam Bay, Panama, and Pottuvil
+- Email: bookings@gokumana.com
+- WhatsApp: +94 71 671 6802 (booking form), +94 70 170 3228 (also listed on the site)
