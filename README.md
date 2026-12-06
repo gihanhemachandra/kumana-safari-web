@@ -32,7 +32,7 @@ This website is a modern, high-converting, mobile-first static web application e
 
 ## ✨ Key Features
 
-- **Hero & Trust Badges**: Compelling headline, authentic Google Reviews pill rating (★ 4.9 from 138+ reviews), and reassurance points (100% private 4x4, certified naturalist guides, door-to-door hotel transfers).
+- **Hero & Trust Badges**: Compelling headline and reassurance points (100% private 4x4, certified naturalist guides, door-to-door hotel transfers). No review rating is claimed — the business is collecting its first reviews.
 - **Interactive Safari Packages**:
   - **Half Day Safari (~4–5 hrs)**: Exploration of Kumana Villu swamp for bird watching and diverse wildlife.
   - **Full Day Safari (Dawn to Dusk / ~10–12 hrs)**: Deep wilderness tracking for leopards, elephants, and bears with packed breakfast and traditional Sri Lankan lunch.
@@ -45,9 +45,6 @@ This website is a modern, high-converting, mobile-first static web application e
   - Category filters: Birds, Mammals, Landscape, Safari Jeeps.
   - Smooth fade and transition animations.
   - Fully keyboard-accessible Lightbox viewer with Next/Previous navigation and counter (`Esc`, `ArrowLeft`, `ArrowRight`).
-- **Google Reviews Showcase**:
-  - Real guest testimonials with reviewer photos, rating badges, and review date.
-  - Interactive photo attachments opening high-res guest sighting photos in the modal lightbox.
 - **Interactive FAQ Accordion**:
   - Answers to the most common guest questions (clothing, best seasons, child suitability, comparisons with Yala).
   - W3C ARIA compliant (`aria-expanded`, dynamic `max-height` transitions).
@@ -60,7 +57,7 @@ This website is a modern, high-converting, mobile-first static web application e
 
 ## 🛠 Tech Stack
 
-Built without unnecessary framework bloat for instantaneous load times and 100/100 Lighthouse performance:
+Built without unnecessary framework bloat for fast load times (no Lighthouse score is claimed here — scores must be measured live, not asserted):
 
 - **HTML5**: Semantic tags, schema.org JSON-LD microdata, Open Graph & Twitter cards, accessibility tags.
 - **Vanilla CSS3**:
@@ -116,8 +113,8 @@ Kumana-Safari-main/
 Includes rich schema markup to improve search appearance:
 - `TravelAgency`: Contact details, coordinates, opening hours, pricing tier.
 - `OfferCatalog` & `TouristTrip`: Structured listings for Half Day and Full Day safaris.
-- `FAQPage`: Rich snippet answers eligible for Google Search FAQ dropdowns.
-- `AggregateRating`: Google Reviews score (4.9 / 5.0) and review count.
+- `FAQPage`: Structured answers matching the visible FAQ section (Google restricts FAQ rich results to government/health sites, so no rich-result display is expected).
+- No `AggregateRating` is included — there are no verified reviews to base one on yet.
 
 ### 2. Security Headers
 Both network-level `_headers` and `.htaccess` configure:
@@ -191,7 +188,6 @@ npx serve .
 | **Domain Name** | `CNAME`, `index.html`, `sitemap.xml` | `gokumana.com` |
 | **Safari Pricing & Details** | `index.html` | Section `#safaris` (`.safari-card`) |
 | **Gallery Photos** | `index.html`, `assets/images/` | Section `#gallery` (`.gallery-card`) |
-| **Google Reviews** | `index.html` | Section `#reviews` (`.google-review-card`) |
 | **Brand Colors / Styles** | `style.css` | `:root` CSS variables at the top of file |
 
 ---

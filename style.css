@@ -228,6 +228,11 @@ p {
     flex-direction: column;
     gap: 5px;
     cursor: pointer;
+    background: none;
+    border: none;
+    padding: 8px;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 .hamburger span {
@@ -2976,3 +2981,17 @@ input[type="number"]::-webkit-inner-spin-button {
 .info-table th { background: var(--primary); color: var(--white); }
 .detail-link { display: inline-block; margin-top: 10px; font-weight: 600; color: var(--secondary); text-underline-offset: 3px; }
 .detail-link:hover, .detail-link:focus-visible { color: var(--accent); }
+
+/* ==========================================================================
+   Reduced motion — respect the visitor's OS/browser preference
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

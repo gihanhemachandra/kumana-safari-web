@@ -46,25 +46,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelector('.nav-links');
     const navAnchors = document.querySelectorAll('.nav-links a');
 
-    function toggleMenu() {
-        hamburger.classList.toggle('active');
-        navLinks.classList.toggle('active');
+    function setMenu(open) {
+        hamburger.classList.toggle('active', open);
+        navLinks.classList.toggle('active', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+        hamburger.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
     }
 
+    function toggleMenu() {
+        setMenu(!navLinks.classList.contains('active'));
+    }
+
+    // Native <button>: Enter/Space fire click, no manual key handler needed
     hamburger.addEventListener('click', toggleMenu);
 
-    hamburger.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggleMenu();
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+            setMenu(false);
+            hamburger.focus();
         }
     });
 
     navAnchors.forEach((link) => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-        });
+        link.addEventListener('click', () => setMenu(false));
     });
 
     // Scroll reveal animations
