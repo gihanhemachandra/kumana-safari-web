@@ -2760,7 +2760,7 @@ input[type="number"]::-webkit-inner-spin-button {
     .whatsapp-float {
         width: 52px;
         height: 52px;
-        bottom: 1.25rem;
+        bottom: 5rem;
         right: 1.25rem;
     }
 
@@ -2770,7 +2770,7 @@ input[type="number"]::-webkit-inner-spin-button {
     }
 
     .back-to-top {
-        bottom: 1.25rem;
+        bottom: 5rem;
         left: 1.25rem;
         width: 42px;
         height: 42px;
