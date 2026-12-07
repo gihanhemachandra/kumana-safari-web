@@ -81,10 +81,31 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         },
-        { threshold: 0.1, rootMargin: '0px 0px -80px 0px' }
+        { threshold: 0, rootMargin: '0px 0px 100px 0px' }
     );
 
     document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Fallback: elements scrolled completely past during a fast scroll or an
+    // anchor jump never intersect, so activate anything already above the
+    // viewport bottom on scroll and once after load.
+    const revealPassed = () => {
+        document.querySelectorAll('.reveal:not(.active)').forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight) {
+                // Already scrolled fully past: show instantly, no fade, so a
+                // jump to the page bottom never leaves a blank section.
+                if (rect.bottom <= 0) el.style.transition = 'none';
+                el.classList.add('active');
+                revealObserver.unobserve(el);
+                if (rect.bottom <= 0) requestAnimationFrame(() => { el.style.transition = ''; });
+            }
+        });
+    };
+    window.addEventListener('scroll', revealPassed, { passive: true });
+    window.addEventListener('hashchange', () => { setTimeout(revealPassed, 50); setTimeout(revealPassed, 700); });
+    window.addEventListener('load', () => setTimeout(revealPassed, 300));
+    revealPassed();
 
     // FAQ accordion
     const faqItems = document.querySelectorAll('.faq-item');
