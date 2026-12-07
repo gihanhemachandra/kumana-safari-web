@@ -3243,3 +3243,31 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-
         height: 44px;
     }
 }
+
+/* === Package card alignment + detail link visibility 2026-12-07 ===
+   Cards have different feature counts (7 vs 8), so the WhatsApp button
+   sat at different heights. Flex column + margin-top:auto pins the
+   button (and the detail link under it) to the same level on both cards.
+   The detail link inside the dark safari cards was jungle on forest
+   (1.6:1, near-invisible); gold on forest = 6.91:1, hover 5.15:1. */
+.safari-card {
+    display: flex;
+    flex-direction: column;
+}
+.safari-card .card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.safari-card .card-content .btn {
+    margin-top: auto;
+    align-self: flex-start;
+}
+.safari-card .detail-link {
+    align-self: flex-start;
+    color: var(--gold);
+}
+.safari-card .detail-link:hover,
+.safari-card .detail-link:focus-visible {
+    color: var(--gold-hover);
+}
