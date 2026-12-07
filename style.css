@@ -1542,6 +1542,7 @@ footer {
     color: var(--secondary);
 }
 
+.footer-bottom a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .footer-bottom {
     text-align: center;
     padding-top: 2rem;
