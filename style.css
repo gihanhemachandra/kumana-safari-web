@@ -3050,3 +3050,196 @@ input[type="number"]::-webkit-inner-spin-button {
   .guests-actions { align-items: flex-start; }
 }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* === Audit fixes 2026-12-07 (WCAG AA contrast) === */
+/* ==========================================================================
+   gokumana-fixes.css — WCAG AA contrast fixes (append-only)
+   Audit date: 2026-12-07 · Source: AUDIT-REPORT.md, Audit 1
+   --------------------------------------------------------------------------
+   HOW TO USE: load this file AFTER style.css (add one <link> after the
+   existing style.css link). It contains ONLY override rules for the
+   pairings that failed WCAG AA in the audit — no existing rule is edited.
+   Every ratio below was computed with the WCAG 2.1 relative-luminance
+   formula (see contrast_calc.py in this folder).
+
+   NOTE for the legal pages (privacy-policy.html, terms.html,
+   cancellation-policy.html): their colours come from an inline <style>
+   block in <head>. The one legal-page override at the bottom of this file
+   has the same specificity as the inline rule, so on those pages this
+   stylesheet must be linked AFTER that inline <style> block to win.
+   ========================================================================== */
+
+/* --- A. Gold badges: white on gold #D5A85D was 2.19:1 (needs 4.5:1).
+        Spec contrast law: gold badges carry FOREST text on gold = 6.91:1. */
+.card-badge,
+.wp-card-badge {
+    color: var(--forest);
+}
+
+/* --- A2. Gold icon chips with white glyphs: white on gold was 2.19:1
+        (needs 3:1 for UI glyphs). Forest glyph on gold = 6.91:1. */
+.faq-item.open .faq-icon {
+    color: var(--forest);
+}
+.why-kumana-card:hover .why-kumana-icon {
+    color: var(--forest);
+}
+
+/* --- B. WhatsApp green buttons: white on #25D366 was 1.98:1 and white on
+        hover #1DA851 was 3.10:1 (needs 4.5:1).
+        Spec contrast law: FOREST text/icon on green = 7.63:1 on #25D366
+        and 4.88:1 on #1DA851. */
+.btn-whatsapp {
+    color: var(--forest);
+}
+.btn-whatsapp:hover {
+    color: var(--forest);
+}
+.btn-whatsapp svg {
+    fill: var(--forest);
+}
+.mobile-cta-link {
+    color: var(--forest);
+}
+.mobile-cta-link svg {
+    fill: var(--forest);
+}
+/* Floating button: the SVG carries fill="#ffffff" as a presentation
+   attribute; a CSS fill rule overrides presentation attributes. */
+.whatsapp-float svg {
+    fill: var(--forest);
+}
+
+/* --- B2. WhatsApp package-card action label: #25D366 text on its own
+        8%-tint background over ivory was 1.72:1 (needs 4.5:1).
+        Dark green #1E7D32 on that tint = ~4.7:1; on the hover state the
+        background becomes solid #25D366, so the label switches to forest
+        (7.63:1), matching the rule above. */
+.wp-card-action {
+    color: #1E7D32;
+}
+.whatsapp-package-card:hover .wp-card-action {
+    color: var(--forest);
+}
+
+/* --- C. Green text on light backgrounds.
+        .google-verified-tag: #34A853 on white was 3.06:1 → #1E7D32 = 5.20:1.
+        .review-tag.highlight: #1DA851 on a 10% green tint was 2.88:1
+        → #1E7D32 on that tint = 4.83:1. */
+.google-verified-tag {
+    color: #1E7D32;
+}
+.review-tag.highlight {
+    color: #1E7D32;
+}
+
+/* --- D. Gold / gold-hover text on light backgrounds (all failed 4.5:1).
+        Jungle #344B35 on ivory = 8.74:1, on white = 9.53:1. */
+.detail-link {                       /* was gold on ivory, 2.01:1 */
+    color: var(--jungle);
+}
+.detail-link:hover,
+.detail-link:focus-visible {         /* was sand on ivory, 1.16:1 */
+    color: var(--forest);
+}
+.team-role {                         /* was gold on white, 2.19:1 */
+    color: var(--jungle);
+}
+.faq-question:hover {                /* was gold-hover on white, 2.94:1 */
+    color: var(--jungle);
+}
+.booking-request-hint {              /* was gold-hover on white, 2.94:1 */
+    color: var(--jungle);
+}
+.contact-item a:hover {              /* was gold on white, 2.19:1 */
+    color: var(--jungle);
+}
+
+/* --- E. Booking textarea placeholder: #999999 on ivory was 2.61:1.
+        #6E6E68 on ivory = 4.71:1. */
+.booking-textarea::placeholder {
+    color: #6E6E68;
+}
+
+/* --- F. Rating stars on white cards: #fbbc04 on white was 1.71:1
+        (needs 3:1 for these rating glyphs). #C27803 on white = 3.51:1.
+        Only the white-card stars are overridden — the hero pill stars
+        (.pill-stars) sit on a dark overlay and are not touched. */
+.stars-gold,
+.review-stars {
+    color: #C27803;
+}
+
+/* --- G. Reviewer avatar initials: white text on the brand fills was
+        3.56:1 (blue #4285F4), 3.06:1 (green #34A853) and 3.92:1
+        (red #EA4335), all under 4.5:1 for 1.1rem bold text.
+        Darker fills: white on #3367D6 = 5.18:1, on #1E7D32 = 5.20:1,
+        on #C5221F = 5.80:1. */
+.avatar-blue  { background: #3367D6; }
+.avatar-green { background: #1E7D32; }
+.avatar-red   { background: #C5221F; }
+
+/* --- H. Footer separator dot: rgba(255,255,255,0.30) on forest was
+        2.66:1. It is a decorative "·" glyph, but the fix is free:
+        0.55 alpha = 5.58:1, matching .footer-bottom-links a. */
+.footer-sep {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* --- I. Legal pages (inline <style>): .policy-content link hover was
+        #E5A93D on ivory, 1.91:1. Jungle on ivory = 8.74:1.
+        Same specificity as the inline rule — see the load-order note
+        in the header comment of this file. */
+.policy-content a:hover {
+    color: var(--jungle);
+}
+
+/* === Audit fixes 2026-12-07 (Audit 5: sticky-bar clearance + tap targets) === */
+/* --- J. Mobile sticky WhatsApp bar clearance (Audit 5).
+        The bar is shown by the (max-width: 768px) rules and is ~3.6rem tall:
+        .mobile-cta-link padding 1rem top + 1rem bottom + one 1rem text line
+        at body line-height 1.6 (3.6rem ≈ 58px). No space was reserved for it,
+        so at the page bottom it could cover the last ~24px of footer content.
+        Reserve the bar height (plus the device safe-area inset) below the
+        footer's existing 2rem bottom padding, scoped to the same breakpoint
+        that displays the bar. */
+@media (max-width: 768px) {
+    footer {
+        padding-bottom: calc(2rem + 3.6rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Lightbox nav buttons drop to 42px in the (max-width: 768px) rules —
+       restore them to the 44px tap-target minimum. */
+    .lightbox-nav {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* --- K. Tap targets raised to the 44px minimum (Audit 5).
+        Sizes/minimum sizes only — colours, icons and layout are unchanged.
+        .hamburger: was a ~41x35px box (8px padding around a 25x19px span
+        stack); min-size + centring keeps the icon visually identical.
+        .quick-chip: was ~31px tall; min-height centres the label in 44px.
+        .footer-socials a: was 38x38px. */
+.hamburger {
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+}
+.quick-chip {
+    min-height: 44px;
+}
+.footer-socials a {
+    width: 44px;
+    height: 44px;
+}
+
+/* Back-to-top drops to 42px in the (max-width: 480px) rules — restore 44px. */
+@media (max-width: 480px) {
+    .back-to-top {
+        width: 44px;
+        height: 44px;
+    }
+}
