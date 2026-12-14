@@ -256,7 +256,7 @@ p {
     height: auto;
     padding-top: clamp(6.5rem, 13vh, 8.5rem);
     padding-bottom: clamp(3.5rem, 7vh, 5.5rem);
-    background-image: url('assets/images/hero.webp');
+    background-image: url('../images/hero.webp');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -272,9 +272,9 @@ p {
     }
 }
 
-@supports not (background-image: url('assets/images/hero.webp')) {
+@supports not (background-image: url('../images/hero.webp')) {
     .hero {
-        background-image: url('assets/images/hero.png');
+        background-image: url('../images/hero.png');
     }
 }
 
