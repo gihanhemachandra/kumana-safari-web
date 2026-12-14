@@ -46,7 +46,7 @@ No framework, no build step, no backend. Bookings are enquiries sent to WhatsApp
 - Styles: `assets/css/style.css`. Image URLs inside it are relative to that
   folder, for example `../images/hero.webp`.
 - Behaviour: `assets/js/script.js` (navigation, gallery lightbox, FAQ,
-  booking-form WhatsApp message, and the GA4 `whatsapp_click` event).
+  booking-form WhatsApp message, and a `whatsapp_click` analytics event hook).
 - Images: `assets/images/`. Keep the WebP file plus its JPEG/PNG fallback,
   keep `srcset` entries in step, and keep the gallery `data-full` attribute
   pointing at the full-size image used by the lightbox. Do not rename image
