@@ -1,0 +1,11 @@
+Legacy hosting files
+
+_headers (Netlify-style) and .htaccess (Apache) are kept here for reference only.
+The live site is hosted on GitHub Pages, which ignores both files, so they have
+no effect while they live in this folder - and they had no effect at the
+repository root either.
+
+If the site ever moves to Netlify or Apache hosting, review these files first
+(their security headers and content security policy may need updating for the
+current pages and analytics), then copy the relevant file back to the site root
+on that host.
