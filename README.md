@@ -14,7 +14,7 @@ No framework, no build step, no backend. Bookings are enquiries sent to WhatsApp
 ├── half-day-kumana-safari.html        Half-day safari page
 ├── full-day-kumana-safari.html        Full-day safari page
 ├── kumana-bird-watching.html          Bird-watching page
-├── kumana-safari-cost.html            Safari prices page
+├── kumana-safari-cost.html            Safari quote guide page
 ├── best-time-to-visit-kumana.html     Best-time guide
 ├── cancellation-policy.html           Cancellation terms
 ├── terms.html                         Terms of use
@@ -40,7 +40,7 @@ No framework, no build step, no backend. Bookings are enquiries sent to WhatsApp
 
 ## Where to edit
 
-- Page copy, prices and structured data: the page's own HTML file in the root.
+- Page copy, quote wording and structured data: the page's own HTML file in the root.
   Keep the visible FAQ, the FAQ structured data and the matching policy page
   consistent when terms change.
 - Styles: `assets/css/style.css`. Image URLs inside it are relative to that
@@ -104,7 +104,7 @@ See `docs/legacy-hosting/NOTE.txt` before reusing them on another host.
    safari type, pickup location, notes).
 2. `assets/js/script.js` validates the date and builds a pre-filled message.
 3. The message opens in WhatsApp to +94 71 671 6802.
-4. The operator confirms gate status, availability and price in the chat.
+4. The operator confirms gate status, availability and your exact quote in the chat.
    Nothing is confirmed by the website itself.
 
 There is no database, no account system and no online payment.
@@ -125,8 +125,8 @@ There is no database, no account system and no online payment.
 - Park status: normal park hours are 6:00 AM to 6:00 PM, subject to gate
   status. Do not claim the park is currently open or closed, and do not
   promise wildlife sightings.
-- Prices are per private jeep (up to 6 guests) and park entrance fees are
-  extra. Keep the homepage, the cost page and the structured data in step
-  when prices change, and update the page's `sitemap.xml` lastmod date.
+- Exact quotes are given on WhatsApp for private jeep safaris (up to 6 guests) and park entrance fees are
+  extra. Keep the homepage, the quote guide and the structured data in step
+  when quote wording changes, and update the page's `sitemap.xml` lastmod date.
 - Security headers cannot be set on GitHub Pages; the archived files in
   `docs/legacy-hosting/` do not change that.
