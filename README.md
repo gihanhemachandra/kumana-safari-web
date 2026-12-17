@@ -75,8 +75,8 @@ These root files are also required where they are:
 - `.github/workflows/safe-anything.yml` — GitHub Actions workflow; GitHub only
   runs workflows from that path.
 
-There is currently no `llms.txt` and no service worker. If either is added,
-keep it in the root: crawlers expect `llms.txt` there, and a service worker
+There is an `llms.txt` at the site root. There is currently no `llms-full.txt` and no service worker. If a service worker is added,
+keep it in the root: a service worker
 only controls the scope at or below its own path.
 
 Only the stylesheet, the script and the legacy hosting files live in
