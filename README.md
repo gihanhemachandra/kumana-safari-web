@@ -130,3 +130,7 @@ There is no database, no account system and no online payment.
   when quote wording changes, and update the page's `sitemap.xml` lastmod date.
 - Security headers cannot be set on GitHub Pages; the archived files in
   `docs/legacy-hosting/` do not change that.
+
+## Minified assets
+
+Pages load `assets/css/style.min.css` and `assets/js/script.min.js`. The readable source files `assets/css/style.css` and `assets/js/script.js` stay in the repo for editing. Anyone editing a source file must regenerate the matching minified file (for example with clean-css for CSS and terser for JS) before publishing, or the live site will keep serving the old minified copy.
