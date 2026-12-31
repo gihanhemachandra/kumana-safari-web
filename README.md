@@ -1,6 +1,6 @@
-# Kumana Wings and Roars Safari — gokumana.com
+# GoKumana Safari — gokumana.com
 
-Static website for Kumana Wings and Roars Safari, a safari operator running private jeep safaris in Kumana National Park (Yala East), Sri Lanka, from Arugam Bay, Pottuvil and Panama.
+Static website for GoKumana Safari, a safari operator running private jeep safaris in Kumana National Park (Yala East), Sri Lanka, from Arugam Bay, Pottuvil and Panama.
 
 Live site: https://gokumana.com
 
